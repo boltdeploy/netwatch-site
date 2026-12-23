@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NetWatch</title>
-<meta name="claude:search" content="Landing page for NetWatch, an agentless on-premise server, storage and network monitoring tool for banks and enterprises. Explains what it reads over SSH, WinRM and vendor APIs with read-only accounts, its NOC wall screen, email alerts and new security monitoring, and links to a live demo and a Gumroad purchase. Looks like a dark operations-console product site with a mock monitoring dashboard.">
+<meta name="claude:search" content="Landing page for NetWatch, an agentless on-premise server, storage and network monitoring tool for banks and enterprises. Explains what it reads over SSH, WinRM and vendor APIs with read-only accounts, its NOC wall screen, email alerts and new security monitoring, shows subscription pricing tiers (Free, Starter, Business, Enterprise) in USD, and links to a live demo and a Gumroad purchase. Looks like a dark operations-console product site with a mock monitoring dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -182,6 +182,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
 .foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .foot .brand{font-size:17px;color:var(--ink)}
 .foot .sp{margin-left:auto}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column}
+.plan.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.plan .tag{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;min-height:15px}
+.plan h3{font-size:20px;margin-top:4px}
+.plan .price{font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;line-height:1;margin-top:16px}
+.plan .price small{font-size:14px;font-weight:600;color:var(--muted);font-family:"IBM Plex Sans"}
+.plan .per{color:var(--faint);font-size:12.5px;margin-top:6px;min-height:17px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;font-size:14px}
+.plan li{display:flex;gap:9px;align-items:flex-start;color:var(--muted)}
+.plan li svg{width:16px;height:16px;color:var(--accent);flex:none;margin-top:2px}
+.plan .btn{margin-top:auto;justify-content:center;width:100%}
+.addon{text-align:center;color:var(--muted);font-size:14.5px;margin-top:30px}
+.addon b{color:var(--ink);font-family:"IBM Plex Mono";font-size:13px;white-space:nowrap}
+.addon .note2{display:block;color:var(--faint);font-size:12.5px;margin-top:8px}
+@media(max-width:980px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.plans{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -200,6 +220,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
       <a href="#features">What it does</a>
       <a href="#security">Security</a>
       <a href="#package">What you get</a>
+      <a href="#pricing">Pricing</a>
       <a class="btn btn-ghost" href="https://netwatch-demo.onrender.com" target="_blank" rel="noopener">Live demo</a>
       <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get NetWatch</a>
     </nav>
@@ -401,6 +422,80 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
         <p class="note" style="color:var(--faint);font-size:13px;margin-top:14px">Open <a href="https://netwatch-demo.onrender.com" target="_blank" rel="noopener" style="color:var(--accent)">the live demo</a> first to see exactly what you're buying.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Subscription · billed yearly</span>
+      <h2>Pay for what you monitor.</h2>
+      <p>Priced by the servers, storage systems and VMware hosts you watch. Start free, upgrade as you grow. All prices in USD per year.</p>
+    </div>
+    <div class="plans">
+
+      <div class="plan">
+        <span class="tag">For a small room</span>
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="per">forever</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 10 servers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Network &amp; TLS certificate checks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>NOC screen, 1 user</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Community support</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://netwatch-demo.onrender.com" target="_blank" rel="noopener">Try the demo</a>
+      </div>
+
+      <div class="plan">
+        <span class="tag">&nbsp;</span>
+        <h3>Starter</h3>
+        <div class="price">$490<small> /yr</small></div>
+        <div class="per">&nbsp;</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 25 servers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>2 storage systems · 2 VMware hosts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Security monitoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Email alerts &amp; support</li>
+        </ul>
+        <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get Starter</a>
+      </div>
+
+      <div class="plan feat">
+        <span class="tag">Most popular</span>
+        <h3>Business</h3>
+        <div class="price">$1,490<small> /yr</small></div>
+        <div class="per">&nbsp;</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 100 servers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>8 storage systems · 10 VMware hosts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Trends, forecasts &amp; priority support</li>
+        </ul>
+        <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get Business</a>
+      </div>
+
+      <div class="plan">
+        <span class="tag">For the whole bank</span>
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <div class="per">volume licensing</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited servers, storage &amp; VMware</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>On-prem offline license</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Teams, escalation &amp; maintenance windows</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated &amp; on-site support</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get a quote</a>
+      </div>
+
+    </div>
+    <p class="addon">Need a size in between? Add objects at <b>$20 / server</b> · <b>$150 / storage system</b> · <b>$40 / VMware host</b>, per year.
+      <span class="note2">On-premise, read-only, runs inside your network. Air-gapped sites get an offline license file.</span>
+    </p>
   </div>
 </section>
 
