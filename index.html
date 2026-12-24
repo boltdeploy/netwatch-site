@@ -477,14 +477,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
           n.vm=Math.round((n.vm||0)/10)*10;   // VMware billed in 10-VM packs
           ['srv','sto','vm'].forEach(function(k){document.getElementById('n-'+k).value=n[k];});
           var t=total(); tot.textContent=money(t);
-          if(n.sto===0&&n.vm===0&&n.srv>0){
-            buy.href=GUM; buy.textContent='Get '+n.srv+' server'+(n.srv>1?'s':'')+' →';
-            note.textContent='Set the server quantity to '+n.srv+' at Gumroad checkout.';
+          if(t>0){
+            buy.href=GUM+'?price='+t+'&wanted=true&srv='+n.srv+'&sto='+n.sto+'&vm='+n.vm;
+            buy.textContent='Get NetWatch — '+money(t)+' →';
+            buy.style.opacity='';
+            note.textContent="Secure Gumroad checkout — "+money(t)+" / year. Your license is emailed instantly.";
           }else{
-            var body='NetWatch plan request%0A%0AServers: '+n.srv+'%0AStorage systems: '+n.sto+'%0AVMware hosts: '+n.vm+'%0A%0AEstimated total: '+money(t)+' / year';
-            buy.href='mailto:'+MAIL+'?subject=NetWatch%20order%20('+money(t)+'%2Fyr)&body='+body;
-            buy.textContent='Order this plan →';
-            note.textContent='Plans with storage or VMware are confirmed and invoiced by email — your license arrives within a day.';
+            buy.removeAttribute('href'); buy.style.opacity='.5';
+            buy.textContent='Add at least one item';
+            note.textContent='Pick the servers, storage and VMs you want to monitor.';
           }
         }
         document.querySelectorAll('.stepper button').forEach(function(b){
@@ -526,7 +527,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Full security monitoring</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Email alerts &amp; priority support</li>
         </ul>
-        <a class="btn btn-primary" href="mailto:masuk221@gmail.com?subject=NetWatch%20Branch%20Pack&body=I'd%20like%20the%20Branch%20Pack%3A%2025%20servers%20%2B%202%20storage%20%2B%2020%20VMs%20(%241%2C590%2Fyr).">Get Branch Pack</a>
+        <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch?price=1590&wanted=true&srv=25&sto=2&vm=20" target="_blank" rel="noopener">Get Branch Pack</a>
       </div>
 
       <div class="plan">
