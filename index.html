@@ -431,9 +431,73 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Subscription · billed yearly</span>
-      <h2>Pay for what you monitor.</h2>
-      <p>Priced by the servers, storage systems and VMware hosts you watch. Start free, upgrade as you grow. All prices in USD per year.</p>
+      <h2>Build your plan.</h2>
+      <p>Pay only for what you monitor — $60 per server, $150 per storage system, $40 per VMware host, per year. Start free on the POC, scale as you grow. All prices in USD.</p>
     </div>
+
+    <style>
+      .calc{max-width:620px;margin:0 auto 40px;border:1px solid rgba(128,128,128,.22);border-radius:18px;padding:26px 24px}
+      .calc-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(128,128,128,.16)}
+      .calc-name{font-weight:650;font-size:16px}
+      .calc-unit{color:var(--faint);font-size:13px;margin-top:3px}
+      .stepper{display:flex;align-items:center;border:1px solid rgba(128,128,128,.3);border-radius:10px;overflow:hidden;flex:none}
+      .stepper button{width:40px;height:40px;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:var(--accent)}
+      .stepper button:hover{background:rgba(128,128,128,.12)}
+      .stepper input{width:56px;height:40px;border:0;border-left:1px solid rgba(128,128,128,.2);border-right:1px solid rgba(128,128,128,.2);text-align:center;font-size:16px;font-weight:650;background:transparent;color:inherit}
+      .calc-total{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 6px;font-size:17px}
+      .calc-total b{font-size:30px}
+      #calc-buy{display:flex;width:100%;justify-content:center;margin-top:14px}
+      .calc-note{color:var(--faint);font-size:12.5px;margin-top:10px;text-align:center;line-height:1.55}
+    </style>
+    <div class="calc">
+      <div class="calc-row">
+        <div><div class="calc-name">Servers</div><div class="calc-unit">$60 / year each · Windows, Linux, AIX, Solaris</div></div>
+        <div class="stepper"><button type="button" data-k="srv" data-d="-1">−</button><input id="n-srv" type="text" inputmode="numeric" value="10" aria-label="Servers"><button type="button" data-k="srv" data-d="1">+</button></div>
+      </div>
+      <div class="calc-row">
+        <div><div class="calc-name">Storage systems</div><div class="calc-unit">$150 / year each · NetApp, IBM</div></div>
+        <div class="stepper"><button type="button" data-k="sto" data-d="-1">−</button><input id="n-sto" type="text" inputmode="numeric" value="0" aria-label="Storage systems"><button type="button" data-k="sto" data-d="1">+</button></div>
+      </div>
+      <div class="calc-row">
+        <div><div class="calc-name">VMware hosts</div><div class="calc-unit">$40 / year each · ESXi</div></div>
+        <div class="stepper"><button type="button" data-k="vm" data-d="-1">−</button><input id="n-vm" type="text" inputmode="numeric" value="0" aria-label="VMware hosts"><button type="button" data-k="vm" data-d="1">+</button></div>
+      </div>
+      <div class="calc-total"><span>Your plan</span><span><b id="calc-total">$600</b> <small>/ year</small></span></div>
+      <a id="calc-buy" class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get NetWatch →</a>
+      <p class="calc-note" id="calc-note">Set the server quantity to 10 at Gumroad checkout.</p>
+    </div>
+    <script>
+      (function(){
+        var P={srv:60,sto:150,vm:40}, n={srv:10,sto:0,vm:0};
+        var GUM="https://boltdeploy.gumroad.com/l/netwatch", MAIL="masuk221@gmail.com";
+        var buy=document.getElementById('calc-buy'), note=document.getElementById('calc-note'), tot=document.getElementById('calc-total');
+        function money(x){return '$'+x.toLocaleString('en-US');}
+        function total(){return n.srv*P.srv+n.sto*P.sto+n.vm*P.vm;}
+        function render(){
+          ['srv','sto','vm'].forEach(function(k){document.getElementById('n-'+k).value=n[k];});
+          var t=total(); tot.textContent=money(t);
+          if(n.sto===0&&n.vm===0&&n.srv>0){
+            buy.href=GUM; buy.textContent='Get '+n.srv+' server'+(n.srv>1?'s':'')+' →';
+            note.textContent='Set the server quantity to '+n.srv+' at Gumroad checkout.';
+          }else{
+            var body='NetWatch plan request%0A%0AServers: '+n.srv+'%0AStorage systems: '+n.sto+'%0AVMware hosts: '+n.vm+'%0A%0AEstimated total: '+money(t)+' / year';
+            buy.href='mailto:'+MAIL+'?subject=NetWatch%20order%20('+money(t)+'%2Fyr)&body='+body;
+            buy.textContent='Order this plan →';
+            note.textContent='Plans with storage or VMware are confirmed and invoiced by email — your license arrives within a day.';
+          }
+        }
+        document.querySelectorAll('.stepper button').forEach(function(b){
+          b.addEventListener('click',function(){var k=b.dataset.k,d=+b.dataset.d; n[k]=Math.max(0,(n[k]||0)+d); render();});
+        });
+        ['srv','sto','vm'].forEach(function(k){
+          var el=document.getElementById('n-'+k);
+          el.addEventListener('input',function(e){var v=parseInt((e.target.value||'').replace(/\D/g,''),10); n[k]=isNaN(v)?0:v; tot.textContent=money(total());});
+          el.addEventListener('blur',render);
+        });
+        render();
+      })();
+    </script>
+
     <div class="plans">
 
       <div class="plan">
@@ -450,32 +514,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
         <a class="btn btn-ghost" href="https://boltdeploy.gumroad.com/l/netwatch-poc" target="_blank" rel="noopener">Start free POC</a>
       </div>
 
-      <div class="plan">
-        <span class="tag">&nbsp;</span>
-        <h3>Starter</h3>
-        <div class="price">$490<small> /yr</small></div>
-        <div class="per">&nbsp;</div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 25 servers</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>2 storage systems · 2 VMware hosts</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Security monitoring</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Email alerts &amp; support</li>
-        </ul>
-        <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get Starter</a>
-      </div>
-
       <div class="plan feat">
-        <span class="tag">Most popular</span>
-        <h3>Business</h3>
-        <div class="price">$1,490<small> /yr</small></div>
-        <div class="per">&nbsp;</div>
+        <span class="tag">Suggested bundle</span>
+        <h3>Branch Pack</h3>
+        <div class="price">$1,590<small> /yr</small></div>
+        <div class="per">save ~15% vs. per-unit</div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 100 servers</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>8 storage systems · 10 VMware hosts</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Trends, forecasts &amp; priority support</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>25 servers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>2 storage systems · 2 VMware hosts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Full security monitoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Email alerts &amp; priority support</li>
         </ul>
-        <a class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get Business</a>
+        <a class="btn btn-primary" href="mailto:masuk221@gmail.com?subject=NetWatch%20Branch%20Pack&body=I'd%20like%20the%20Branch%20Pack%3A%2025%20servers%20%2B%202%20storage%20%2B%202%20VMware%20hosts%20(%241%2C590%2Fyr).">Get Branch Pack</a>
       </div>
 
       <div class="plan">
@@ -493,7 +543,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
       </div>
 
     </div>
-    <p class="addon">Need a size in between? Add objects at <b>$20 / server</b> · <b>$150 / storage system</b> · <b>$40 / VMware host</b>, per year.
+    <p class="addon">Monitoring 50+ servers? Volume discounts apply — <a href="mailto:masuk221@gmail.com?subject=NetWatch%20volume%20pricing" style="color:var(--accent)">ask for a quote</a>.
       <span class="note2">On-premise, read-only, runs inside your network. Air-gapped sites get an offline license file.</span>
     </p>
   </div>
