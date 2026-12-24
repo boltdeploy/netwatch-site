@@ -455,12 +455,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
         <div class="stepper"><button type="button" data-k="srv" data-d="-1">−</button><input id="n-srv" type="text" inputmode="numeric" value="10" aria-label="Servers"><button type="button" data-k="srv" data-d="1">+</button></div>
       </div>
       <div class="calc-row">
-        <div><div class="calc-name">Storage systems</div><div class="calc-unit">$150 / year each · NetApp, IBM</div></div>
+        <div><div class="calc-name">Storage systems</div><div class="calc-unit">$150 / year each · NetApp, IBM, HPE, Dell</div></div>
         <div class="stepper"><button type="button" data-k="sto" data-d="-1">−</button><input id="n-sto" type="text" inputmode="numeric" value="0" aria-label="Storage systems"><button type="button" data-k="sto" data-d="1">+</button></div>
       </div>
       <div class="calc-row">
-        <div><div class="calc-name">VMware hosts</div><div class="calc-unit">$40 / year each · ESXi</div></div>
-        <div class="stepper"><button type="button" data-k="vm" data-d="-1">−</button><input id="n-vm" type="text" inputmode="numeric" value="0" aria-label="VMware hosts"><button type="button" data-k="vm" data-d="1">+</button></div>
+        <div><div class="calc-name">VMware VMs</div><div class="calc-unit">$40 / year per 10 VMs · ESXi &amp; vCenter</div></div>
+        <div class="stepper"><button type="button" data-k="vm" data-d="-1">−</button><input id="n-vm" type="text" inputmode="numeric" value="0" aria-label="VMware VMs"><button type="button" data-k="vm" data-d="1">+</button></div>
       </div>
       <div class="calc-total"><span>Your plan</span><span><b id="calc-total">$600</b> <small>/ year</small></span></div>
       <a id="calc-buy" class="btn btn-primary" href="https://boltdeploy.gumroad.com/l/netwatch" target="_blank" rel="noopener">Get NetWatch →</a>
@@ -468,12 +468,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
     </div>
     <script>
       (function(){
-        var P={srv:60,sto:150,vm:40}, n={srv:10,sto:0,vm:0};
+        var P={srv:60,sto:150,vm:4}, STEP={srv:1,sto:1,vm:10}, n={srv:10,sto:0,vm:0};
         var GUM="https://boltdeploy.gumroad.com/l/netwatch", MAIL="masuk221@gmail.com";
         var buy=document.getElementById('calc-buy'), note=document.getElementById('calc-note'), tot=document.getElementById('calc-total');
         function money(x){return '$'+x.toLocaleString('en-US');}
         function total(){return n.srv*P.srv+n.sto*P.sto+n.vm*P.vm;}
         function render(){
+          n.vm=Math.round((n.vm||0)/10)*10;   // VMware billed in 10-VM packs
           ['srv','sto','vm'].forEach(function(k){document.getElementById('n-'+k).value=n[k];});
           var t=total(); tot.textContent=money(t);
           if(n.sto===0&&n.vm===0&&n.srv>0){
@@ -487,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
           }
         }
         document.querySelectorAll('.stepper button').forEach(function(b){
-          b.addEventListener('click',function(){var k=b.dataset.k,d=+b.dataset.d; n[k]=Math.max(0,(n[k]||0)+d); render();});
+          b.addEventListener('click',function(){var k=b.dataset.k,d=+b.dataset.d; n[k]=Math.max(0,(n[k]||0)+d*(STEP[k]||1)); render();});
         });
         ['srv','sto','vm'].forEach(function(k){
           var el=document.getElementById('n-'+k);
