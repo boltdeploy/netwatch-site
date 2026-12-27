@@ -448,7 +448,36 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
       .calc-total b{font-size:30px}
       #calc-buy{display:flex;width:100%;justify-content:center;margin-top:14px}
       .calc-note{color:var(--faint);font-size:12.5px;margin-top:10px;text-align:center;line-height:1.55}
+      .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:0 auto 10px}
+      .preset{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:16px;color:inherit;transition:border-color .15s,background .15s}
+      .preset:hover{border-color:var(--accent)}
+      .preset.active{border-color:var(--accent);background:rgba(128,128,128,.08)}
+      .preset-name{font-weight:700;font-size:15px}
+      .preset-desc{color:var(--faint);font-size:12.5px;line-height:1.4;min-height:34px}
+      .preset-price{font-weight:700;font-size:20px;margin-top:2px}
+      .preset-price small{font-size:12px;color:var(--faint);font-weight:500}
+      .preset-hint{text-align:center;color:var(--faint);font-size:12.5px;margin:0 auto 18px}
+      @media(max-width:640px){.presets{grid-template-columns:1fr}.preset-desc{min-height:0}}
     </style>
+    <div class="presets" id="presets">
+      <button type="button" class="preset" data-srv="10" data-sto="0" data-vm="0">
+        <span class="preset-name">Small branch</span>
+        <span class="preset-desc">10 servers</span>
+        <span class="preset-price">$600<small> /yr</small></span>
+      </button>
+      <button type="button" class="preset" data-srv="25" data-sto="1" data-vm="20">
+        <span class="preset-name">Full branch</span>
+        <span class="preset-desc">25 servers · 1 storage · 20 VMs</span>
+        <span class="preset-price">$1,730<small> /yr</small></span>
+      </button>
+      <button type="button" class="preset" data-srv="50" data-sto="3" data-vm="100">
+        <span class="preset-name">Datacenter</span>
+        <span class="preset-desc">50 servers · 3 storage · 100 VMs</span>
+        <span class="preset-price">$3,850<small> /yr</small></span>
+      </button>
+    </div>
+    <p class="preset-hint">Pick a starting point — then fine-tune any number below.</p>
+
     <div class="calc">
       <div class="calc-row">
         <div><div class="calc-name">Servers</div><div class="calc-unit">$60 / year each · Windows, Linux, AIX, Solaris</div></div>
@@ -487,7 +516,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--faint);f
             buy.textContent='Add at least one item';
             note.textContent='Pick the servers, storage and VMs you want to monitor.';
           }
+          syncPresets();
         }
+        var presets=document.getElementById('presets');
+        function syncPresets(){
+          presets.querySelectorAll('.preset').forEach(function(b){
+            b.classList.toggle('active', +b.dataset.srv===n.srv && +b.dataset.sto===n.sto && +b.dataset.vm===n.vm);
+          });
+        }
+        presets.querySelectorAll('.preset').forEach(function(b){
+          b.addEventListener('click',function(){ n.srv=+b.dataset.srv; n.sto=+b.dataset.sto; n.vm=+b.dataset.vm; render(); });
+        });
         document.querySelectorAll('.stepper button').forEach(function(b){
           b.addEventListener('click',function(){var k=b.dataset.k,d=+b.dataset.d; n[k]=Math.max(0,(n[k]||0)+d*(STEP[k]||1)); render();});
         });
